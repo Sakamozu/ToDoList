@@ -1,0 +1,77 @@
+<!DOCTYPE html> <!--HTML5を使うという宣言-->
+<html xmlns:th="http://www.thymeleaf.org"><!--thymeleafをHTML内で使えるようにする宣言-->
+
+<head>
+	<meta charset="UTF-8"> <!-- 日本語を使うための宣言-->
+	<title>ToDoList</title><!--ブラウザのタグの名前-->
+	<style>
+		.todoItem {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			}
+	</style>
+	<link th:href="@{style.css}" rel="stylesheet" media="all">
+</head>
+
+<body>
+	<h1>タスクを入力してください</h1>
+
+	<!-- ↓タスク追加フォーム -->
+	<form action="/display" method="post"> <!--ユーザーが入力した文字をdisplayにpostする-->
+
+		<input type="text" name="inputText" placeholder="入力してください">
+
+		<button class="btn btn-active" type="submit">タスクを追加 </button>
+	</form>
+
+	<hr>
+
+	<!-- ここからタスク一覧 -->
+	<div th:each="task, stat : ${tasks}"> <!--th:eachの機能に配列の情報を別で出す機能がある、調べる-->
+
+		<div class="todoItem">
+			<!--タスク内容表示
+			<p th:text="${task.getLabel()}"></p>
+			-->
+
+			<!-- タスクの編集-->
+			<form action="/edit" method="post" placeholder="新しいタスク内容を入力してください">
+
+				<input type="text" name="newText" th:value="${task.getLabel()}"><!--編集するタスク内容を入力する欄-->
+				<input type="hidden" name="index" th:value="${stat.index}"> <!--どのタスクを編集するか送る-->
+				
+				<button class="btn btn-active" type="submit">保存</button>
+			</form>
+
+			<!-- ↓削除フォーム -->
+			<form action="/delete" method="post">
+
+				<input type="hidden" name="index" th:value="${stat.index}">
+				<button class="btn btn-active" type="submit">削除</button>
+
+			</form>
+
+		</div>
+
+	</div>
+
+	<script> //javaScriptになる
+		let timerId = null; //タイマーIDを保存すある場所
+
+		function handleCheck(event) {
+			if (event.target.checked) {
+				timerId = setTimeout(() => {
+					document.getElementById('deleteForm').submit();
+				}, 3000);
+			} else {
+				//チェックが外れた時、タイマーキャンセル
+				clearTimeout(timerId);
+			}
+		}
+	</script>
+
+
+</body>
+
+</html>

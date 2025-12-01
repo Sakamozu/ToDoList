@@ -1,0 +1,11 @@
+@charset "UTF-8";
+
+/*ボタンの設定*/
+.btn{
+	border-radius: 100px;
+	background-color: greenyellow;
+	border: none;
+}
+.btn:active{
+	color: #fff;
+}
